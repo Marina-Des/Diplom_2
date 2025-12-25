@@ -1,15 +1,13 @@
 import pytest
 import allure
-import time
-from data import UserData
 from reqs import UserRequests
-from helpers import Helpers
+from helpers import GenerateData
 
 
 
 @pytest.fixture
 def user_creation_before_test_and_deletion_after_test():
-    user_data=UserData.user_data_random_creation(True, True, True)
+    user_data=GenerateData.user_data_random_creation(True, True, True)
     response_create = UserRequests.user_creation(user_data)
 
     yield user_data
@@ -26,6 +24,7 @@ def user_deletion_after_test ():
         pass
     created_user_data ={}
     def _user_deletion_after_test (data):
+        nonlocal created_user_data
         created_user_data = data
 
     yield _user_deletion_after_test
@@ -36,8 +35,3 @@ def user_deletion_after_test ():
     UserRequests.user_deletion(created_user_data, resp_login.json().get('accessToken'))
 
 
-
-
-@pytest.fixture
-def order_deletion_after_test():
-    pass

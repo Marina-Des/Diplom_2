@@ -2,7 +2,7 @@ import pytest
 import allure
 
 from reqs import OrderRequests, UserRequests
-from data import OrderData
+from helpers import ProvideData
 
 
 
@@ -26,7 +26,7 @@ class TestOrders:
         user_data = user_creation_before_test_and_deletion_after_test
         response_login = UserRequests.user_login(user_data)
 
-        ingredients_data = OrderData.get_n_ingridients_ids(3)
+        ingredients_data = ProvideData.get_n_ingridients_ids(3)
         ingredients=[]
         is_ingr1 and ingredients.append(ingredients_data[0])
         is_ingr2 and ingredients.append(ingredients_data[1])
@@ -56,7 +56,7 @@ class TestOrders:
     @allure.description('Создание заказа без авторизации и разным набором данных: с существующими ингредиентами, без ингредиентов, с несуществующим ингредиентом')
     def test_order_creation_without_authorization(self, is_ingr1, is_ingr2, is_ingr3_incorrect, target_status_code, target_key, target_message):
 
-        ingredients_data = OrderData.get_n_ingridients_ids(3)
+        ingredients_data = ProvideData.get_n_ingridients_ids(3)
         ingredients=[]
         is_ingr1 and ingredients.append(ingredients_data[0])
         is_ingr2 and ingredients.append(ingredients_data[1])

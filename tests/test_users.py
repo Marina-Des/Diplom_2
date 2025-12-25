@@ -2,7 +2,7 @@ import pytest
 import allure
 
 from reqs import UserRequests as UsReqs
-from data import UserData
+from helpers import GenerateData
 
 
 
@@ -22,7 +22,7 @@ class TestUser:
         [False,True,True,403,'message','Email, password and name are required fields']
     ])
     def test_user_creation_fields_presence(self, is_email, is_passwors, is_name, target_status_code, target_key, target_message, user_deletion_after_test):
-        user_data = UserData.user_data_random_creation(is_email,is_passwors,is_name)
+        user_data = GenerateData.user_data_random_creation(is_email,is_passwors,is_name)
         response = UsReqs.user_creation(user_data)
 
         user_deletion_after_test(user_data)

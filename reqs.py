@@ -1,6 +1,5 @@
 import requests
 import allure
-import time
 
 from urls import Urls
 
@@ -25,8 +24,7 @@ class UserRequests:
     @classmethod
     @allure.step('Запрос на создание аккаунта')
     def user_login(cls, user_data):
-        response = requests.post(Urls.user_authorization_ep, data = user_data)
-        time.sleep(3) # это необходимо, потому что сервер почему-то часто задерживает ответ. Именно в этом запросе. Это связано с асинхроном запросов, но как с этим работать - я пока не поняла. Если объясните, как сделать по-другому - буду благодарна. 
+        response = requests.post(Urls.user_authorization_ep, data = user_data, timeout=10)
         return response
 
 
@@ -43,12 +41,6 @@ class OrderRequests:
         ingredients and order_data.update({'ingredients': ingredients})
         response = requests.post(Urls.order_creation_ep, headers=order_headers, data = order_data)
         return response
-
-
-    @classmethod
-    @allure.step('Запрос на удаление заказа')
-    def order_deletion(cls):
-        pass
 
 
     @classmethod
